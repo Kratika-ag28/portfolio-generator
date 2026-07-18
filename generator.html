@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Generator – Create Your Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================
+       NAVBAR
+  ============================= -->
+  <nav class="navbar navbar-expand-lg navbar-light pg-navbar scrolled sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-layers-fill text-primary me-2"></i>PortfolioGen
+      </a>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-secondary" id="themeSwitcher" title="Toggle Dark Mode">
+          <i class="bi bi-moon-fill"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-success" id="saveBtn" title="Save Progress">
+          <i class="bi bi-save2 me-1"></i>Save
+        </button>
+        <button class="btn btn-sm btn-outline-danger" id="clearBtn" title="Clear All Data">
+          <i class="bi bi-trash me-1"></i>Clear
+        </button>
+        <a href="preview.html" class="btn btn-primary btn-sm px-3" id="previewNavBtn">
+          <i class="bi bi-eye me-1"></i>Preview
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================
+       MAIN LAYOUT
+  ============================= -->
+  <div class="container-fluid px-0">
+    <div class="row g-0 generator-layout">
+
+      <!-- LEFT: FORM SIDEBAR TABS -->
+      <div class="col-lg-3 col-xl-2 form-sidebar d-none d-lg-block">
+        <div class="sidebar-inner sticky-top pt-3">
+          <p class="sidebar-title text-muted small text-uppercase fw-semibold px-3 mb-2">Sections</p>
+          <nav class="nav flex-column sidebar-nav" id="sidebarNav">
+            <a class="nav-link active" href="#sec-personal"><i class="bi bi-person-fill me-2"></i>Personal Info</a>
+            <a class="nav-link" href="#sec-social"><i class="bi bi-share-fill me-2"></i>Social Links</a>
+            <a class="nav-link" href="#sec-skills"><i class="bi bi-lightning-fill me-2"></i>Skills</a>
+            <a class="nav-link" href="#sec-education"><i class="bi bi-mortarboard-fill me-2"></i>Education</a>
+            <a class="nav-link" href="#sec-projects"><i class="bi bi-kanban-fill me-2"></i>Projects</a>
+            <a class="nav-link" href="#sec-experience"><i class="bi bi-briefcase-fill me-2"></i>Experience</a>
+            <a class="nav-link" href="#sec-achievements"><i class="bi bi-trophy-fill me-2"></i>Achievements</a>
+            <a class="nav-link" href="#sec-certificates"><i class="bi bi-patch-check-fill me-2"></i>Certificates</a>
+            <a class="nav-link" href="#sec-languages"><i class="bi bi-translate me-2"></i>Languages</a>
+            <a class="nav-link" href="#sec-interests"><i class="bi bi-heart-fill me-2"></i>Interests</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- CENTER: FORM -->
+      <div class="col-lg-6 col-xl-7 form-main px-3 px-md-4 py-4" id="formScrollArea">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <div>
+            <h4 class="fw-bold mb-0">Build Your Portfolio</h4>
+            <p class="text-muted small mb-0">Fill in the sections below — all fields are optional.</p>
+          </div>
+          <button class="btn btn-primary px-4" id="generateBtn">
+            <i class="bi bi-magic me-1"></i>Generate
+          </button>
+        </div>
+
+        <form id="portfolioForm" novalidate>
+
+          <!-- ── PERSONAL INFORMATION ── -->
+          <div class="form-section-block" id="sec-personal">
+            <div class="form-section-header">
+              <i class="bi bi-person-fill text-primary me-2"></i>
+              <span>Personal Information</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="fullName" placeholder="e.g. Jane Smith" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Profession / Title</label>
+                <input type="text" class="form-control" id="profession" placeholder="e.g. Full Stack Developer" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Profile Photo</label>
+                <input type="file" class="form-control" id="profilePhoto" accept="image/*" />
+                <div class="form-text">JPEG/PNG, shown as a circular avatar on your portfolio.</div>
+                <div id="photoPreview" class="mt-2"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Short Bio</label>
+                <textarea class="form-control" id="bio" rows="3" placeholder="A brief introduction about yourself..."></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                  <input type="email" class="form-control" id="email" placeholder="jane@example.com" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-phone-fill"></i></span>
+                  <input type="text" class="form-control" id="phone" placeholder="+1 234 567 8900" />
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Location</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                  <input type="text" class="form-control" id="location" placeholder="e.g. San Francisco, CA" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── SOCIAL LINKS ── -->
+          <div class="form-section-block" id="sec-social">
+            <div class="form-section-header">
+              <i class="bi bi-share-fill text-primary me-2"></i>
+              <span>Social Links</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label"><i class="bi bi-github me-1"></i>GitHub</label>
+                <input type="url" class="form-control" id="github" placeholder="https://github.com/username" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"><i class="bi bi-linkedin me-1"></i>LinkedIn</label>
+                <input type="url" class="form-control" id="linkedin" placeholder="https://linkedin.com/in/username" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"><i class="bi bi-globe me-1"></i>Portfolio Website</label>
+                <input type="url" class="form-control" id="website" placeholder="https://yoursite.com" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"><i class="bi bi-twitter-x me-1"></i>Twitter / X</label>
+                <input type="url" class="form-control" id="twitter" placeholder="https://twitter.com/username" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── SKILLS ── -->
+          <div class="form-section-block" id="sec-skills">
+            <div class="form-section-header">
+              <i class="bi bi-lightning-fill text-primary me-2"></i>
+              <span>Skills</span>
+            </div>
+            <div class="d-flex gap-2 mb-3">
+              <input type="text" class="form-control" id="skillInput" placeholder="Add a skill e.g. React, Python..." />
+              <button type="button" class="btn btn-primary px-3 flex-shrink-0" id="addSkillBtn">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </div>
+            <div id="skillsContainer" class="d-flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- ── EDUCATION ── -->
+          <div class="form-section-block" id="sec-education">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="form-section-header mb-0">
+                <i class="bi bi-mortarboard-fill text-primary me-2"></i>
+                <span>Education</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addEducationBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add
+              </button>
+            </div>
+            <div id="educationContainer"></div>
+          </div>
+
+          <!-- ── PROJECTS ── -->
+          <div class="form-section-block" id="sec-projects">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="form-section-header mb-0">
+                <i class="bi bi-kanban-fill text-primary me-2"></i>
+                <span>Projects</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addProjectBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add Project
+              </button>
+            </div>
+            <div id="projectsContainer"></div>
+          </div>
+
+          <!-- ── EXPERIENCE ── -->
+          <div class="form-section-block" id="sec-experience">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="form-section-header mb-0">
+                <i class="bi bi-briefcase-fill text-primary me-2"></i>
+                <span>Experience</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addExperienceBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add
+              </button>
+            </div>
+            <div id="experienceContainer"></div>
+          </div>
+
+          <!-- ── ACHIEVEMENTS ── -->
+          <div class="form-section-block" id="sec-achievements">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="form-section-header mb-0">
+                <i class="bi bi-trophy-fill text-primary me-2"></i>
+                <span>Achievements</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addAchievementBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add
+              </button>
+            </div>
+            <div id="achievementsContainer"></div>
+          </div>
+
+          <!-- ── CERTIFICATES ── -->
+          <div class="form-section-block" id="sec-certificates">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="form-section-header mb-0">
+                <i class="bi bi-patch-check-fill text-primary me-2"></i>
+                <span>Certificates</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addCertificateBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add
+              </button>
+            </div>
+            <div id="certificatesContainer"></div>
+          </div>
+
+          <!-- ── LANGUAGES ── -->
+          <div class="form-section-block" id="sec-languages">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="form-section-header mb-0">
+                <i class="bi bi-translate text-primary me-2"></i>
+                <span>Languages</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addLanguageBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add
+              </button>
+            </div>
+            <div id="languagesContainer"></div>
+          </div>
+
+          <!-- ── INTERESTS ── -->
+          <div class="form-section-block" id="sec-interests">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="form-section-header mb-0">
+                <i class="bi bi-heart-fill text-primary me-2"></i>
+                <span>Interests</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addInterestBtn">
+                <i class="bi bi-plus-lg me-1"></i>Add
+              </button>
+            </div>
+            <div id="interestsContainer"></div>
+          </div>
+
+          <!-- ── SUBMIT ── -->
+          <div class="text-center py-4">
+            <button type="submit" class="btn btn-primary btn-lg px-5 shadow">
+              <i class="bi bi-magic me-2"></i>Generate My Portfolio
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- RIGHT: LIVE PREVIEW -->
+      <div class="col-lg-3 col-xl-3 preview-sidebar d-none d-lg-block">
+        <div class="preview-panel sticky-top pt-3 px-3">
+          <p class="sidebar-title text-muted small text-uppercase fw-semibold mb-2">Live Preview</p>
+          <div class="preview-card card border-0 rounded-4 shadow-sm p-3">
+            <div class="text-center mb-2">
+              <div id="lp-avatar" class="lp-avatar mx-auto mb-2"></div>
+              <div id="lp-name" class="fw-bold small lp-name">Your Name</div>
+              <div id="lp-profession" class="text-muted" style="font-size:0.72rem">Your Profession</div>
+            </div>
+            <hr class="my-2" />
+            <div class="lp-section">
+              <div class="lp-label">Bio</div>
+              <div id="lp-bio" class="lp-value">Your bio will appear here...</div>
+            </div>
+            <div class="lp-section mt-2">
+              <div class="lp-label">Skills</div>
+              <div id="lp-skills" class="d-flex flex-wrap gap-1 mt-1"></div>
+            </div>
+            <div class="lp-section mt-2">
+              <div class="lp-label">Contact</div>
+              <div id="lp-contact" class="lp-value"></div>
+            </div>
+          </div>
+          <div class="mt-3 d-grid gap-2">
+            <button class="btn btn-primary btn-sm" id="generateBtn2">
+              <i class="bi bi-magic me-1"></i>Generate Portfolio
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div><!-- /container-fluid -->
+
+  <!-- Mobile Generate FAB -->
+  <button class="btn btn-primary fab-btn d-lg-none" id="fabGenerate">
+    <i class="bi bi-magic"></i>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="pgToast" class="toast align-items-center text-bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Saved!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
